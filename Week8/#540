@@ -1,0 +1,25 @@
+class Solution {
+    public int singleNonDuplicate(int[] nums) {
+        int left = 0;
+        int right = nums.length - 1;
+
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+
+            // Align mid to the start of its even-indexed pair
+            if (mid % 2 == 1) {
+                mid--;
+            }
+
+            if (nums[mid] == nums[mid + 1]) {
+                // Pairing is intact up to mid + 1; single element is to the right
+                left = mid + 2;
+            } else {
+                // Pairing is broken at mid; single element is at mid or to the left
+                right = mid;
+            }
+        }
+
+        return nums[left];
+    }
+}
